@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-canyon-night text-desert-cream font-sans text-body;
+  }
+
+  ::selection {
+    background-color: rgba(184, 92, 56, 0.3);
+    color: #F0E8DC;
+  }
+}
+
+@layer utilities {
+  .grain {
+    position: relative;
+  }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer components {
+  .animate-fade-up {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-fade-up-delay-1 {
+    animation-delay: 80ms;
+  }
+  .animate-fade-up-delay-2 {
+    animation-delay: 160ms;
+  }
+  .animate-fade-up-delay-3 {
+    animation-delay: 240ms;
+  }
+  .animate-fade-up-delay-4 {
+    animation-delay: 320ms;
+  }
+
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .btn-press {
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease-out;
+  }
+  .btn-press:active {
+    transform: scale(0.97);
+  }
+
+  .card-hover {
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms ease-out, box-shadow 300ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    }
+  }
+}
